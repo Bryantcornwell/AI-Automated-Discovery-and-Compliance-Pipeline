@@ -25,7 +25,7 @@ For instructions to reproduce the Power Automate flows, see [README.md](Demo/REA
 To reproduce the database, run [create_database.py](Scripts/create_database.py).
 ### LLM Integration
 Before integrating an LLM into the [extract.py](Scripts/extract.py), I used [Reference/test.json](Reference/test.json) to perform mock testing the integration of python with the Power Automate flow. I tested a few models using the `openai` python module, but landed on "google/gemma-3-4b" due to the bloat-free response. With the model loaded, I connected to the model via LM Studio API. Within Python, I was able to assign prompt parameters and post-processing for the response.
-### Prompt Engineering or Context Engineering
+### Prompt Engineering
 The goal of this prompt was to gather key metadata from documents being processed.
 #### Prompt Development
 The initial prompt was asking AI to analyze the document text and identify key legal metadata of a document. The JSON format was a must for many reasons including the reduction the LLM runtime and post-processing. After some testing, I added context in paratheses beside each desired feature to avoid misaligned predictions. A character limit was introduced to avoid long computing time for long documents but capture a majority of the desired features. The strict response format was added as I was experiencing issues with the `response_format` parameter within the `openai` python model and selected model. The final touch I added was a Review feature to have the AI determine if a document should be manually reviewed by a human. This is one method for labeling a file to be moved to a "Manual_Review" directory while processing files.   
