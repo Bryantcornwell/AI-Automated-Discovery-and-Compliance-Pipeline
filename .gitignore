@@ -1,0 +1,15 @@
+/Demo/Drop-Off/*.docx
+/Demo/Drop-Off/*.pdf
+/Demo/Manual_Review/*.docx
+/Demo/Manual_Review/*.pdf
+/Demo/Processed/*.docx
+/Demo/Processed/*.pdf
+/Reference/LegalDocumentMetadata.db
+/Scripts/test_db.py
+/Scripts/update_database.py
+/uv.lock
+/main.py
+/Reference/misc/
+/Demo/Demo.ipynb
+/.idea/
+*.pyc
